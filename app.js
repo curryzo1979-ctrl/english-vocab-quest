@@ -91,7 +91,23 @@ const GRAMMAR_CHOICES = [
   {id:"gc-39",unit:"一般動詞",prompt:"A: Does he play soccer? B: No, he ____.",ja:"いいえ、しません。",options:["doesn't","don't","isn't","does"],answer:"doesn't"},
   {id:"gc-40",unit:"一般動詞",prompt:"What ____ you eat for breakfast?",ja:"あなたは朝食に何を食べますか？",options:["do","does","are","is"],answer:"do"},
   {id:"gc-41",unit:"一般動詞",prompt:"Where ____ she live?",ja:"彼女はどこに住んでいますか？",options:["does","do","is","are"],answer:"does"},
-  {id:"gc-42",unit:"一般動詞",prompt:"He ____ to school every day.",ja:"彼は毎日学校へ行きます。",options:["goes","go","gos","going"],answer:"goes"}
+  {id:"gc-42",unit:"一般動詞",prompt:"He ____ to school every day.",ja:"彼は毎日学校へ行きます。",options:["goes","go","gos","going"],answer:"goes"},
+  {id:"gc-43",unit:"一般動詞",prompt:"I ____ soccer yesterday.",ja:"私は昨日サッカーをしました。",options:["played","play","plays","playing"],answer:"played"},
+  {id:"gc-44",unit:"一般動詞",prompt:"She ____ English last night.",ja:"彼女は昨夜英語を勉強しました。",options:["studied","study","studys","studies"],answer:"studied"},
+  {id:"gc-45",unit:"一般動詞",prompt:"He ____ TV yesterday.",ja:"彼は昨日テレビを見ました。",options:["watched","watch","watches","watching"],answer:"watched"},
+  {id:"gc-46",unit:"一般動詞",prompt:"We ____ to the park last Sunday.",ja:"私たちは先週の日曜に公園へ行きました。",options:["went","go","goed","goes"],answer:"went"},
+  {id:"gc-47",unit:"一般動詞",prompt:"I ____ breakfast at seven yesterday.",ja:"私は昨日7時に朝食を食べました。",options:["ate","eat","eated","eats"],answer:"ate"},
+  {id:"gc-48",unit:"一般動詞",prompt:"My sister ____ a cat last year.",ja:"私の姉は去年、猫を飼っていました。",options:["had","have","has","haved"],answer:"had"},
+  {id:"gc-49",unit:"一般動詞",prompt:"I ____ my friend yesterday.",ja:"私は昨日友達に会いました。",options:["saw","see","seed","sees"],answer:"saw"},
+  {id:"gc-50",unit:"一般動詞",prompt:"____ you play soccer yesterday?",ja:"あなたは昨日サッカーをしましたか？",options:["Did","Do","Does","Are"],answer:"Did"},
+  {id:"gc-51",unit:"一般動詞",prompt:"Did she ____ English last night?",ja:"彼女は昨夜英語を勉強しましたか？",options:["study","studied","studies","studying"],answer:"study"},
+  {id:"gc-52",unit:"一般動詞",prompt:"I ____ play tennis yesterday.",ja:"私は昨日テニスをしませんでした。",options:["didn't","don't","doesn't","am not"],answer:"didn't"},
+  {id:"gc-53",unit:"一般動詞",prompt:"He didn't ____ TV yesterday.",ja:"彼は昨日テレビを見ませんでした。",options:["watch","watched","watches","watching"],answer:"watch"},
+  {id:"gc-54",unit:"一般動詞",prompt:"A: Did you cook dinner? B: Yes, I ____.",ja:"はい、作りました。",options:["did","do","was","didn't"],answer:"did"},
+  {id:"gc-55",unit:"一般動詞",prompt:"A: Did you go to the park? B: No, I ____.",ja:"いいえ、行きませんでした。",options:["didn't","don't","wasn't","did"],answer:"didn't"},
+  {id:"gc-56",unit:"一般動詞",prompt:"What did you ____ yesterday?",ja:"あなたは昨日、何をしましたか？",options:["do","did","does","doing"],answer:"do"},
+  {id:"gc-57",unit:"一般動詞",prompt:"Where did they ____ last Sunday?",ja:"彼らは先週の日曜、どこへ行きましたか？",options:["go","went","goes","going"],answer:"go"},
+  {id:"gc-58",unit:"一般動詞",prompt:"She ____ dinner for her family yesterday.",ja:"彼女は昨日、家族のために夕食を作りました。",options:["cooked","cook","cooks","cooking"],answer:"cooked"}
 ];
 
 const SENTENCE_QUESTIONS = [
@@ -140,7 +156,23 @@ const SENTENCE_QUESTIONS = [
   {id:"gs-43",unit:"一般動詞",ja:"彼はテニスをしません。",answer:"He doesn't play tennis."},
   {id:"gs-44",unit:"一般動詞",ja:"彼女はどこに住んでいますか？",answer:"Where does she live?"},
   {id:"gs-45",unit:"一般動詞",ja:"はい、彼はします。",answer:"Yes, he does."},
-  {id:"gs-46",unit:"一般動詞",ja:"いいえ、彼女はしません。",answer:"No, she doesn't."}
+  {id:"gs-46",unit:"一般動詞",ja:"いいえ、彼女はしません。",answer:"No, she doesn't."},
+  {id:"gs-47",unit:"一般動詞",ja:"私は昨日サッカーをしました。",answer:"I played soccer yesterday."},
+  {id:"gs-48",unit:"一般動詞",ja:"彼女は昨夜英語を勉強しました。",answer:"She studied English last night."},
+  {id:"gs-49",unit:"一般動詞",ja:"彼は昨日テレビを見ました。",answer:"He watched TV yesterday."},
+  {id:"gs-50",unit:"一般動詞",ja:"私たちは先週の日曜に公園へ行きました。",answer:"We went to the park last Sunday."},
+  {id:"gs-51",unit:"一般動詞",ja:"私は昨日7時に朝食を食べました。",answer:"I ate breakfast at seven yesterday.",alternatives:["I had breakfast at seven yesterday."]},
+  {id:"gs-52",unit:"一般動詞",ja:"私の姉は去年、猫を飼っていました。",answer:"My sister had a cat last year."},
+  {id:"gs-53",unit:"一般動詞",ja:"私は昨日友達に会いました。",answer:"I saw my friend yesterday."},
+  {id:"gs-54",unit:"一般動詞",ja:"あなたは昨日サッカーをしましたか？",answer:"Did you play soccer yesterday?"},
+  {id:"gs-55",unit:"一般動詞",ja:"彼女は昨夜英語を勉強しましたか？",answer:"Did she study English last night?"},
+  {id:"gs-56",unit:"一般動詞",ja:"私は昨日テニスをしませんでした。",answer:"I didn't play tennis yesterday."},
+  {id:"gs-57",unit:"一般動詞",ja:"彼は昨日テレビを見ませんでした。",answer:"He didn't watch TV yesterday."},
+  {id:"gs-58",unit:"一般動詞",ja:"はい、作りました。",answer:"Yes, I did."},
+  {id:"gs-59",unit:"一般動詞",ja:"いいえ、行きませんでした。",answer:"No, I didn't."},
+  {id:"gs-60",unit:"一般動詞",ja:"あなたは昨日、何をしましたか？",answer:"What did you do yesterday?"},
+  {id:"gs-61",unit:"一般動詞",ja:"彼らは先週の日曜、どこへ行きましたか？",answer:"Where did they go last Sunday?"},
+  {id:"gs-62",unit:"一般動詞",ja:"彼女は昨日、家族のために夕食を作りました。",answer:"She cooked dinner for her family yesterday."}
 ].map(q=>({...q,category:"grammar",answers:[q.answer,...(q.alternatives||[])],words:q.answer.replace(/[?.!,]/g,"").split(/\s+/)}));
 
 const store = {
