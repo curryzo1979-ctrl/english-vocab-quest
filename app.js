@@ -261,20 +261,22 @@ function renderHome(){
   const grammarSentenceMode=["order","sentence"].includes(setup.mode);
   const grammarMode=grammarChoiceMode||grammarSentenceMode;
   const grammarPool=grammarChoiceMode?GRAMMAR_CHOICES:grammarSentenceMode?SENTENCE_QUESTIONS:[];
-  const grammarUnits=[...new Set(grammarPool.map(q=>q.unit))];
+  const grammarUnits=[...new Set([...GRAMMAR_CHOICES,...SENTENCE_QUESTIONS].map(q=>q.unit))];
   const filteredGrammar=grammarPool.filter(q=>setup.grammarUnit==="all"||q.unit===setup.grammarUnit);
   const masteryCount=grammarMode?filteredGrammar.length:directVerbMode?WORDS.filter(w=>w.category==="verbs").length:100;
   app.innerHTML=shell(`
     <h1>今日の10問、<br>サクッといこか。</h1>
     <p class="lead">単語${WORDS.length}問＋文法${GRAMMAR_CHOICES.length + SENTENCE_QUESTIONS.length}問。記録はこのスマホの中だけに保存されます。</p>
     <section class="summary"><div class="stat"><b>${t.learned}</b><span>学習した単語</span></div><div class="stat"><b>${t.rate}%</b><span>正答率</span></div><div class="stat"><b>${t.weak}</b><span>苦手単語</span></div></section>
-    ${grammarMode?`<div class="section-title"><span>文法の出題範囲</span><small>${setup.grammarUnit==="all"?"全単元":esc(setup.grammarUnit)}</small></div>
-    <div class="chips" id="grammar-units"><button class="chip ${setup.grammarUnit==="all"?"active":""}" data-unit="all">ぜんぶ</button>${grammarUnits.map(unit=>`<button class="chip ${setup.grammarUnit===unit?"active":""}" data-unit="${esc(unit)}">${esc(unit)}</button>`).join("")}</div>`:`<div class="section-title"><span>出題範囲</span><small>${setup.category==="all"?"全単元":CATEGORIES[setup.category]}</small></div>
+    <button class="secondary" id="quick-verbs" style="margin-top:16px">一般動詞（現在形・過去形）を10問練習</button>
+    ${grammarMode?"":`<div class="section-title"><span>出題範囲</span><small>${setup.category==="all"?"全単元":CATEGORIES[setup.category]}</small></div>
     <div class="chips" id="categories"><button class="chip ${setup.category==="all"?"active":""}" data-cat="all">ぜんぶ</button>${Object.entries(CATEGORIES).map(([k,v])=>`<button class="chip ${setup.category===k?"active":""}" data-cat="${k}">${v.split("・")[0]}</button>`).join("")}</div>`}
     <div class="section-title"><span>単語・動詞</span><small>出題形式を選択</small></div>
     <div class="mode-grid"><button class="mode ${setup.mode==="choice"?"active":""}" data-mode="choice"><div class="mode-icon">🎯</div><b>4択クイズ</b><span>まずは答えを見て覚える</span></button><button class="mode ${setup.mode==="type"?"active":""}" data-mode="type"><div class="mode-icon">⌨️</div><b>スペル入力</b><span>日本語を見て英語で答える</span></button><button class="mode ${setup.mode==="presentToPast"?"active":""}" data-mode="presentToPast"><div class="mode-icon">⏩</div><b>現在形 → 過去形</b><span>現在形を見て過去形を入力</span></button><button class="mode ${setup.mode==="pastToPresent"?"active":""}" data-mode="pastToPresent"><div class="mode-icon">⏪</div><b>過去形 → 現在形</b><span>過去形を見て現在形を入力</span></button></div>
     <div class="section-title"><span>文法・英作文</span><small>プリントA〜E対応</small></div>
     <div class="mode-grid"><button class="mode ${setup.mode==="grammarChoice"?"active":""}" data-mode="grammarChoice"><div class="mode-icon">✅</div><b>選択問題</b><span>空所補充・会話の返答</span></button><button class="mode ${setup.mode==="order"?"active":""}" data-mode="order"><div class="mode-icon">🧩</div><b>並べ替え</b><span>単語カードを順番にタップ</span></button><button class="mode ${setup.mode==="sentence"?"active":""}" data-mode="sentence"><div class="mode-icon">✍️</div><b>英作文入力</b><span>同じ文を語群なしで入力</span></button></div>
+    <div class="section-title"><span>文法の単元</span><small>${grammarMode?setup.grammarUnit==="all"?"全単元":esc(setup.grammarUnit):"選ぶと選択問題に切り替わるで"}</small></div>
+    <div class="chips" id="grammar-units"><button class="chip ${grammarMode&&setup.grammarUnit==="all"?"active":""}" data-unit="all">ぜんぶ</button>${grammarUnits.map(unit=>`<button class="chip ${grammarMode&&setup.grammarUnit===unit?"active":""}" data-unit="${esc(unit)}">${esc(unit)}</button>`).join("")}</div>
     <button class="primary" id="start">10問スタート</button>
     <button class="mastery" id="mastery"><span>🏆</span><span><b>${masteryCount}問・完全攻略</b><small>ミスだけ繰り返して、全問正解まで</small></span></button>
     ${weakCount&&!grammarMode?`<button class="secondary" id="weak" style="margin-top:10px">苦手な${weakCount}問だけ復習</button>`:""}
@@ -282,8 +284,9 @@ function renderHome(){
     <div class="settings"><button class="danger" id="reset">学習記録をリセット</button></div>
   `);
   if($("#categories")) $("#categories").onclick=e=>{const b=e.target.closest("button[data-cat]");if(b){setup.category=b.dataset.cat;renderHome()}};
-  if($("#grammar-units")) $("#grammar-units").onclick=e=>{const b=e.target.closest("button[data-unit]");if(b){setup.grammarUnit=b.dataset.unit;renderHome()}};
+  if($("#grammar-units")) $("#grammar-units").onclick=e=>{const b=e.target.closest("button[data-unit]");if(b){setup.grammarUnit=b.dataset.unit;if(!grammarMode)setup.mode="grammarChoice";renderHome()}};
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{setup.mode=b.dataset.mode;renderHome()});
+  $("#quick-verbs").onclick=()=>{setup.mode="grammarChoice";setup.grammarUnit="一般動詞";startGame(false)};
   $("#start").onclick=()=>startGame(false);
   $("#mastery").onclick=()=>startGame(false,true);
   if($("#weak")) $("#weak").onclick=()=>startGame(true);
