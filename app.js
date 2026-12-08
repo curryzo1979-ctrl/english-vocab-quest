@@ -73,7 +73,25 @@ const GRAMMAR_CHOICES = [
   {id:"gc-21",unit:"会話",prompt:"When is your birthday?",ja:"自然な返事を選ぼう",options:["My birthday is January 6th.","I want a card.","I see.","I'm sorry."],answer:"My birthday is January 6th."},
   {id:"gc-22",unit:"会話",prompt:"What time do you take a bath?",ja:"自然な返事を選ぼう",options:["I take a bath at 9:00.","Yes, I do.","I like hot water.","My birthday is May."],answer:"I take a bath at 9:00."},
   {id:"gc-23",unit:"会話",prompt:"Where do you want to go?",ja:"自然な返事を選ぼう",options:["I want to go to the U.S.","I want to go to singing.","I want to go to TV.","I'm good."],answer:"I want to go to the U.S."},
-  {id:"gc-24",unit:"会話",prompt:"What do you want to be?",ja:"自然な返事を選ぼう",options:["I want to be a teacher.","I want to eat pizza.","I like soccer.","I live in Osaka."],answer:"I want to be a teacher."}
+  {id:"gc-24",unit:"会話",prompt:"What do you want to be?",ja:"自然な返事を選ぼう",options:["I want to be a teacher.","I want to eat pizza.","I like soccer.","I live in Osaka."],answer:"I want to be a teacher."},
+  {id:"gc-25",unit:"一般動詞",prompt:"I ____ soccer after school.",ja:"私は放課後にサッカーをします。",options:["play","plays","am","playing"],answer:"play"},
+  {id:"gc-26",unit:"一般動詞",prompt:"Do you ____ English every day?",ja:"あなたは毎日英語を勉強しますか？",options:["study","studies","studied","studying"],answer:"study"},
+  {id:"gc-27",unit:"一般動詞",prompt:"I ____ like carrots.",ja:"私はニンジンが好きではありません。",options:["don't","doesn't","am not","not"],answer:"don't"},
+  {id:"gc-28",unit:"一般動詞",prompt:"A: Do you play tennis? B: Yes, I ____.",ja:"はい、します。",options:["do","does","am","don't"],answer:"do"},
+  {id:"gc-29",unit:"一般動詞",prompt:"A: Do you play tennis? B: No, I ____.",ja:"いいえ、しません。",options:["don't","doesn't","am not","do"],answer:"don't"},
+  {id:"gc-30",unit:"一般動詞",prompt:"____ you have a dog?",ja:"あなたは犬を飼っていますか？",options:["Do","Does","Are","Is"],answer:"Do"},
+  {id:"gc-31",unit:"一般動詞",prompt:"We ____ breakfast at seven.",ja:"私たちは7時に朝食を食べます。",options:["eat","eats","eating","ate"],answer:"eat"},
+  {id:"gc-32",unit:"一般動詞",prompt:"I ____ TV after dinner.",ja:"私は夕食後にテレビを見ます。",options:["watch","watches","watching","watched"],answer:"watch"},
+  {id:"gc-33",unit:"一般動詞",prompt:"He ____ soccer on Sunday.",ja:"彼は日曜日にサッカーをします。",options:["plays","play","playing","is play"],answer:"plays"},
+  {id:"gc-34",unit:"一般動詞",prompt:"She ____ English every day.",ja:"彼女は毎日英語を勉強します。",options:["studies","study","studys","studying"],answer:"studies"},
+  {id:"gc-35",unit:"一般動詞",prompt:"My brother ____ TV at night.",ja:"私の兄は夜にテレビを見ます。",options:["watches","watch","watchs","watching"],answer:"watches"},
+  {id:"gc-36",unit:"一般動詞",prompt:"Does she ____ music?",ja:"彼女は音楽が好きですか？",options:["like","likes","liked","liking"],answer:"like"},
+  {id:"gc-37",unit:"一般動詞",prompt:"She ____ play tennis.",ja:"彼女はテニスをしません。",options:["doesn't","don't","isn't","not"],answer:"doesn't"},
+  {id:"gc-38",unit:"一般動詞",prompt:"A: Does he play soccer? B: Yes, he ____.",ja:"はい、します。",options:["does","do","is","doesn't"],answer:"does"},
+  {id:"gc-39",unit:"一般動詞",prompt:"A: Does he play soccer? B: No, he ____.",ja:"いいえ、しません。",options:["doesn't","don't","isn't","does"],answer:"doesn't"},
+  {id:"gc-40",unit:"一般動詞",prompt:"What ____ you eat for breakfast?",ja:"あなたは朝食に何を食べますか？",options:["do","does","are","is"],answer:"do"},
+  {id:"gc-41",unit:"一般動詞",prompt:"Where ____ she live?",ja:"彼女はどこに住んでいますか？",options:["does","do","is","are"],answer:"does"},
+  {id:"gc-42",unit:"一般動詞",prompt:"He ____ to school every day.",ja:"彼は毎日学校へ行きます。",options:["goes","go","gos","going"],answer:"goes"}
 ];
 
 const SENTENCE_QUESTIONS = [
@@ -104,7 +122,25 @@ const SENTENCE_QUESTIONS = [
   {id:"gs-25",unit:"会話",ja:"私は土曜日にたいていアニメを見ます。",answer:"I usually watch anime on Saturday."},
   {id:"gs-26",unit:"会話",ja:"私はよく家族と公園へ行きます。",answer:"I often go to the park with my family."},
   {id:"gs-27",unit:"会話",ja:"私は10時にときどきお風呂に入ります。",answer:"I sometimes take a bath at 10.",alternatives:["Sometimes I take a bath at 10.","I take a bath at 10 sometimes."]},
-  {id:"gs-28",unit:"会話",ja:"私はアニメに興味があります。",answer:"I'm interested in anime.",alternatives:["I am interested in anime."]}
+  {id:"gs-28",unit:"会話",ja:"私はアニメに興味があります。",answer:"I'm interested in anime.",alternatives:["I am interested in anime."]},
+  {id:"gs-29",unit:"一般動詞",ja:"私は毎日サッカーをします。",answer:"I play soccer every day."},
+  {id:"gs-30",unit:"一般動詞",ja:"私は放課後に英語を勉強します。",answer:"I study English after school."},
+  {id:"gs-31",unit:"一般動詞",ja:"私はニンジンが好きではありません。",answer:"I don't like carrots."},
+  {id:"gs-32",unit:"一般動詞",ja:"あなたはテニスをしますか？",answer:"Do you play tennis?"},
+  {id:"gs-33",unit:"一般動詞",ja:"あなたは毎日音楽を聞きますか？",answer:"Do you listen to music every day?"},
+  {id:"gs-34",unit:"一般動詞",ja:"はい、します。",answer:"Yes, I do."},
+  {id:"gs-35",unit:"一般動詞",ja:"いいえ、しません。",answer:"No, I don't."},
+  {id:"gs-36",unit:"一般動詞",ja:"私たちは毎朝朝食を食べます。",answer:"We eat breakfast every morning."},
+  {id:"gs-37",unit:"一般動詞",ja:"あなたは何のスポーツをしますか？",answer:"What sport do you play?"},
+  {id:"gs-38",unit:"一般動詞",ja:"あなたはどこに住んでいますか？",answer:"Where do you live?"},
+  {id:"gs-39",unit:"一般動詞",ja:"彼は日曜日にサッカーをします。",answer:"He plays soccer on Sunday."},
+  {id:"gs-40",unit:"一般動詞",ja:"彼女は毎日英語を勉強します。",answer:"She studies English every day."},
+  {id:"gs-41",unit:"一般動詞",ja:"私の兄は夜にテレビを見ます。",answer:"My brother watches TV at night."},
+  {id:"gs-42",unit:"一般動詞",ja:"彼女は音楽が好きですか？",answer:"Does she like music?"},
+  {id:"gs-43",unit:"一般動詞",ja:"彼はテニスをしません。",answer:"He doesn't play tennis."},
+  {id:"gs-44",unit:"一般動詞",ja:"彼女はどこに住んでいますか？",answer:"Where does she live?"},
+  {id:"gs-45",unit:"一般動詞",ja:"はい、彼はします。",answer:"Yes, he does."},
+  {id:"gs-46",unit:"一般動詞",ja:"いいえ、彼女はしません。",answer:"No, she doesn't."}
 ].map(q=>({...q,category:"grammar",answers:[q.answer,...(q.alternatives||[])],words:q.answer.replace(/[?.!,]/g,"").split(/\s+/)}));
 
 const store = {
@@ -113,7 +149,7 @@ const store = {
 };
 
 let saved = store.get();
-let setup = {category:"all", mode:"choice", count:10, weak:false};
+let setup = {category:"all", grammarUnit:"all", mode:"choice", count:10, weak:false};
 let game = null;
 const $ = s => document.querySelector(s);
 const app = $("#app");
@@ -192,12 +228,16 @@ function renderHome(){
   const grammarChoiceMode=setup.mode==="grammarChoice";
   const grammarSentenceMode=["order","sentence"].includes(setup.mode);
   const grammarMode=grammarChoiceMode||grammarSentenceMode;
-  const masteryCount=grammarChoiceMode?GRAMMAR_CHOICES.length:grammarSentenceMode?SENTENCE_QUESTIONS.length:directVerbMode?WORDS.filter(w=>w.category==="verbs").length:100;
+  const grammarPool=grammarChoiceMode?GRAMMAR_CHOICES:grammarSentenceMode?SENTENCE_QUESTIONS:[];
+  const grammarUnits=[...new Set(grammarPool.map(q=>q.unit))];
+  const filteredGrammar=grammarPool.filter(q=>setup.grammarUnit==="all"||q.unit===setup.grammarUnit);
+  const masteryCount=grammarMode?filteredGrammar.length:directVerbMode?WORDS.filter(w=>w.category==="verbs").length:100;
   app.innerHTML=shell(`
     <h1>今日の10問、<br>サクッといこか。</h1>
     <p class="lead">単語${WORDS.length}問＋文法${GRAMMAR_CHOICES.length + SENTENCE_QUESTIONS.length}問。記録はこのスマホの中だけに保存されます。</p>
     <section class="summary"><div class="stat"><b>${t.learned}</b><span>学習した単語</span></div><div class="stat"><b>${t.rate}%</b><span>正答率</span></div><div class="stat"><b>${t.weak}</b><span>苦手単語</span></div></section>
-    ${grammarMode?"":`<div class="section-title"><span>出題範囲</span><small>${setup.category==="all"?"全単元":CATEGORIES[setup.category]}</small></div>
+    ${grammarMode?`<div class="section-title"><span>文法の出題範囲</span><small>${setup.grammarUnit==="all"?"全単元":esc(setup.grammarUnit)}</small></div>
+    <div class="chips" id="grammar-units"><button class="chip ${setup.grammarUnit==="all"?"active":""}" data-unit="all">ぜんぶ</button>${grammarUnits.map(unit=>`<button class="chip ${setup.grammarUnit===unit?"active":""}" data-unit="${esc(unit)}">${esc(unit)}</button>`).join("")}</div>`:`<div class="section-title"><span>出題範囲</span><small>${setup.category==="all"?"全単元":CATEGORIES[setup.category]}</small></div>
     <div class="chips" id="categories"><button class="chip ${setup.category==="all"?"active":""}" data-cat="all">ぜんぶ</button>${Object.entries(CATEGORIES).map(([k,v])=>`<button class="chip ${setup.category===k?"active":""}" data-cat="${k}">${v.split("・")[0]}</button>`).join("")}</div>`}
     <div class="section-title"><span>単語・動詞</span><small>出題形式を選択</small></div>
     <div class="mode-grid"><button class="mode ${setup.mode==="choice"?"active":""}" data-mode="choice"><div class="mode-icon">🎯</div><b>4択クイズ</b><span>まずは答えを見て覚える</span></button><button class="mode ${setup.mode==="type"?"active":""}" data-mode="type"><div class="mode-icon">⌨️</div><b>スペル入力</b><span>日本語を見て英語で答える</span></button><button class="mode ${setup.mode==="presentToPast"?"active":""}" data-mode="presentToPast"><div class="mode-icon">⏩</div><b>現在形 → 過去形</b><span>現在形を見て過去形を入力</span></button><button class="mode ${setup.mode==="pastToPresent"?"active":""}" data-mode="pastToPresent"><div class="mode-icon">⏪</div><b>過去形 → 現在形</b><span>過去形を見て現在形を入力</span></button></div>
@@ -210,6 +250,7 @@ function renderHome(){
     <div class="settings"><button class="danger" id="reset">学習記録をリセット</button></div>
   `);
   if($("#categories")) $("#categories").onclick=e=>{const b=e.target.closest("button[data-cat]");if(b){setup.category=b.dataset.cat;renderHome()}};
+  if($("#grammar-units")) $("#grammar-units").onclick=e=>{const b=e.target.closest("button[data-unit]");if(b){setup.grammarUnit=b.dataset.unit;renderHome()}};
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{setup.mode=b.dataset.mode;renderHome()});
   $("#start").onclick=()=>startGame(false);
   $("#mastery").onclick=()=>startGame(false,true);
@@ -221,7 +262,7 @@ function startGame(weakOnly,mastery=false){
   const directVerbMode=["presentToPast","pastToPresent"].includes(setup.mode);
   const grammarChoiceMode=setup.mode==="grammarChoice";
   const grammarSentenceMode=["order","sentence"].includes(setup.mode);
-  let pool=grammarChoiceMode?GRAMMAR_CHOICES:grammarSentenceMode?SENTENCE_QUESTIONS:directVerbMode?WORDS.filter(w=>w.category==="verbs"):(mastery?WORDS:(weakOnly?weakest():WORDS.filter(w=>setup.category==="all"||w.category===setup.category)));
+  let pool=grammarChoiceMode?GRAMMAR_CHOICES.filter(q=>setup.grammarUnit==="all"||q.unit===setup.grammarUnit):grammarSentenceMode?SENTENCE_QUESTIONS.filter(q=>setup.grammarUnit==="all"||q.unit===setup.grammarUnit):directVerbMode?WORDS.filter(w=>w.category==="verbs"):(mastery?WORDS:(weakOnly?weakest():WORDS.filter(w=>setup.category==="all"||w.category===setup.category)));
   if(!pool.length){toast("苦手単語はまだないで");return}
   const ranked=shuffle(pool).sort((a,b)=>((saved.stats[a.id]?.correct||0)-(saved.stats[a.id]?.wrong||0))-((saved.stats[b.id]?.correct||0)-(saved.stats[b.id]?.wrong||0)));
   const masteryLimit=grammarChoiceMode||grammarSentenceMode||directVerbMode?ranked.length:100;
